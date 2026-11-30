@@ -209,7 +209,7 @@ const DIAS = {
     dica: "Está aberta a época natalícia 🎄em campo de Ourique", // Entrada
     dificuldade: "feriado",
     onde: { casa: "entrada", divisao: "entrada", sitio: "intercomunicador" },
-    prenda: { titulo: "Bola de Natal", codigo: "1001", emoji: "🎄", descricao: "Aqui diz-se o que é a prenda.", explicacao: "Aqui explica-se o porquê desta prenda (opcional)." },
+    prenda: { titulo: "Prenda do dia 1", codigo: "1001", emoji: "🎄", descricao: "Acho que faz sentido.", explicacao: "Vamos repetir o ano passado?" },
   },
   2: {
     dica: "Vá-se embora sr. Costa, demita-se", // Reunião de condóminos
