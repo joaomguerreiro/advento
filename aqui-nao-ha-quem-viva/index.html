@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aqui Não Há Quem Viva · Calendário de Advento 🎄</title>
+  <script>
+    // Carrega sempre a versão mais recente dos ficheiros (evita que o browser use cópias antigas)
+    document.write('<link rel="stylesheet" href="style.css?t=' + Date.now() + '">');
+  </script>
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header>
+    <button id="instrBtn" class="instr-btn" type="button">📖 Instruções</button>
+    <h1>🏢 Aqui Não Há Quem Viva</h1>
+    <p id="subtitle">Abre um presente, lê a dica e encontra a chave escondida</p>
+    <p id="status" aria-live="polite"></p>
+    <p id="countdown"></p>
+    <div id="saco" class="saco" role="img" aria-label="Saco do Pai Natal">
+      <div class="saco-corpo">
+        <div id="sacoChaves" class="saco-chaves"></div>
+        <svg viewBox="0 0 100 110" aria-hidden="true">
+          <path d="M32 30 Q8 62 13 94 Q50 110 87 94 Q92 62 68 30 Z" fill="#c0392b" stroke="#7a1d14" stroke-width="3"/>
+          <path d="M26 22 Q50 10 74 22 L70 38 Q50 30 30 38 Z" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="2"/>
+          <path d="M44 38 Q50 50 56 38" fill="none" stroke="#d9b24a" stroke-width="3"/>
+          <circle cx="50" cy="66" r="13" fill="#fff" opacity="0.92"/>
+          <text x="50" y="72" font-size="16" text-anchor="middle">🎅</text>
+        </svg>
+        <span id="sacoNum" class="saco-num">0</span>
+      </div>
+      <span id="sacoTexto" class="saco-texto"></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="palco">
+      <img id="predioHero" class="predio-hero" alt="" aria-hidden="true">
+      <div id="presentes" class="presentes"></div>
+    </div>
+    <section id="porAbrir" class="por-abrir" hidden></section>
+  </main>
+
+  <footer>
+    <label class="toggle">
+      <input type="checkbox" id="testMode">
+      <span>Admin</span>
+    </label>
+    <button id="resetBtn" type="button" hidden>Repor calendário</button>
+  </footer>
+
+  <!-- Ecrã do prédio: escolher a casa -->
+  <section id="buildingScreen" class="screen" hidden>
+    <div class="screen-bar">
+      <div class="clue-box"><b>📝 A dica</b><span id="buildingClue"></span></div>
+      <button id="buildingBack" class="btn ghost" type="button">⬅ Voltar</button>
+    </div>
+    <div class="hud" data-hud>
+      <div class="dif-tag" hidden></div>
+      <div class="timer"><div class="timer-fill"></div><span class="timer-text"></span></div>
+      <div class="vidas" aria-label="Vidas"></div>
+    </div>
+    <h2 class="screen-title">Escolhe a janela onde está a chave 🔑</h2>
+    <div class="scene-wrap">
+      <div id="choiceScene" class="scene"><div id="hotspots" class="overlay"></div></div>
+    </div>
+  </section>
+
+  <!-- Ecrã da divisão: procurar a chave -->
+  <section id="roomScreen" class="screen" hidden>
+    <div class="screen-bar">
+      <div class="clue-box"><b id="roomTitle"></b><span id="roomClue"></span></div>
+      <button id="leaveRoom" class="btn" type="button">🚪 Sair da casa (−1 ❤️)</button>
+      <button id="giveUp" class="btn ghost" type="button">Desistir</button>
+    </div>
+    <div class="hud" data-hud>
+      <div class="dif-tag" hidden></div>
+      <div class="timer"><div class="timer-fill"></div><span class="timer-text"></span></div>
+      <div class="vidas" aria-label="Vidas"></div>
+    </div>
+    <div class="room-wrap">
+      <svg id="roomSvg" class="room-svg" viewBox="0 0 800 500" role="img" aria-label="Divisão da casa"></svg>
+      <canvas id="roomFog" class="room-fog" hidden></canvas>
+    </div>
+    <p id="quip" class="quip" aria-live="polite"></p>
+  </section>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button id="modalClose" class="close" type="button" aria-label="Fechar">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Ordem importa: cada ficheiro usa o que o anterior define
+    for (const ficheiro of ["rooms", "imagens", "predio", "data", "instrucoes", "game"]) {
+      document.write('<script src="' + ficheiro + '.js?t=' + Date.now() + '"><\/script>');
+    }
+  </script>
+</body>
+</html>
