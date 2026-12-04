@@ -801,12 +801,7 @@ function startRoom(casa) {
       .map(([id, s]) => `<g class="spot foto" data-spot="${id}"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="10" fill="rgba(0,0,0,0)"/></g>`)
       .join("");
     svg.innerHTML = `<image href="${foto.src}" x="0" y="0" width="${foto.largura}" height="${foto.altura}"/>${zonas}`;
-    // Esconde a divisão (e a chave) até a foto estar pronta a mostrar
-    svg.style.visibility = "hidden";
-    const esta = room;
-    carregarFoto(foto.src).then(() => { if (room === esta) svg.style.visibility = ""; });
   } else {
-    svg.style.visibility = "";
     svg.setAttribute("viewBox", "0 0 800 500");
     svg.innerHTML = DIVISOES[divisao].svg(casa.cor);
   }
@@ -818,6 +813,28 @@ function startRoom(casa) {
   $("leaveRoom").hidden = Boolean(run.regras.semSaida);
   $("leaveRoom").textContent = Number.isFinite(run.regras.vidas) ? "🚪 Sair da casa (−1 ❤️)" : "🚪 Sair da casa";
 
+  if (!foto) {
+    svg.style.visibility = "";
+    return colocarChaves(svg, foto, casa, divisao, vista, cfg);
+  }
+
+  // A chave só é colocada depois de a foto da divisão estar carregada e pintada; até lá a divisão fica escondida
+  svg.style.visibility = "hidden";
+  const esta = room;
+  const imagem = svg.querySelector("image");
+  let feito = false;
+  const mostrar = () => {
+    if (feito || room !== esta || esta.over) return;
+    feito = true;
+    colocarChaves(svg, foto, casa, divisao, vista, cfg);
+    // Espera dois frames para a foto já estar pintada antes de mostrar tudo
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (room === esta) svg.style.visibility = ""; }));
+  };
+  imagem.addEventListener("load", mostrar, { once: true });
+  imagem.addEventListener("error", mostrar, { once: true });
+}
+
+function colocarChaves(svg, foto, casa, divisao, vista, cfg) {
   // A chave só aparece na casa/divisão/vista certa, no sítio indicado (ou nas coordenadas de "objeto")
   const alvo = cfg.onde;
   let chaveReal = null;
