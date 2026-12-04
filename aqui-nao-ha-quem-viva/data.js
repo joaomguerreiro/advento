@@ -230,23 +230,23 @@ const DIAS = {
     prenda: { titulo: "Prenda do dia 4", codigo: "1004", emoji: "🎬", descricao: "(a preencher)" },
   },
   5: {
-    dica: "Há coisas que só se encontram lá em cima, entre as recordações… 🕸️", // Sotão
+    dica: "A chave de hoje é uma chave antiga", // Sotão
     onde: { casa: "sotao", divisao: "sotao", sitio: "colcha" },
     prenda: { titulo: "Prenda do dia 5", codigo: "1005", emoji: "🛏️", descricao: "(a preencher)" },
   },
   6: {
-    dica: "Está a haver um sorteio no prédio para saber se o bebé se chama Ezequiel ou António", // Gustavo
+    dica: "Temos um novo bebé no prédio", // Gustavo
     dificuldade: "frioPolar",
     onde: { casa: "1D", divisao: "sala", vista: "2", sitio: "floresEsq" },
     prenda: { titulo: "Prenda do dia 6", codigo: "1006", emoji: "☕", descricao: "(a preencher)" },
   },
   7: {
-    dica: "O que é que estas 3 estão a fazer desta vez?.", // Sala da Conceição
+    dica: "O que é que estas estão a fazer desta vez?.", // Sala da Conceição
     onde: { casa: "1E", divisao: "sala", vista: "1", sitio: "quadroFlores" },
     prenda: { titulo: "Prenda do dia 7", codigo: "1007", emoji: "⏰", descricao: "(a preencher)" },
   },
   8: {
-    dica: "A chave deveria ir lá para cima, mas o elevador estava avariado.", // Entrada
+    dica: "Hoje o elevador está avariado.", // Entrada
     dificuldade: "feriado",
     onde: { casa: "entrada", divisao: "entrada", vista: "1", sitio: "candeeiro" },
     prenda: { titulo: "Prenda do dia 8", codigo: "1008", emoji: "🎶", descricao: "(a preencher)" },
@@ -258,13 +258,13 @@ const DIAS = {
     prenda: { titulo: "Prenda do dia 9", codigo: "1009", emoji: "📞", descricao: "(a preencher)" },
   },
   10: {
-    dica: "O que faz o administrador e a vice administradora quando o André não está?", // 2D
+    dica: "O que fazem o administrador e a vice administradora quando o André não está?", // 2D
     dificuldade: "blackFriday",
     onde: { casa: "2D", divisao: "sala", vista: "1", sitio: "sacoDourado" },
     prenda: { titulo: "Prenda do dia 10", codigo: "1010", emoji: "🛍️", descricao: "(a preencher)" },
   },
   11: {
-    dica: "Neste estado é difícil de subir as chaves.", // Entrada
+    dica: "Neste estado é difícil de subir as escadas.", // Entrada
     dificuldade: "vizinhoBebado",
     onde: { casa: "entrada", divisao: "entrada", vista: "2", sitio: "aviso" },
     prenda: { titulo: "Prenda do dia 11", codigo: "1011", emoji: "🍾", descricao: "(a preencher)" },
@@ -276,7 +276,7 @@ const DIAS = {
     prenda: { titulo: "Prenda do dia 12", codigo: "1012", emoji: "📺", descricao: "(a preencher)" },
   },
   13: {
-    dica: "Há um casamento no prédio... Casamento por conveniência.", // 1E
+    dica: "Há um casamento no prédio", // 1E
     dificuldade: "godMode",
     onde: { casa: "1E", divisao: "sala", vista: "2", sitio: "cadeiraMadeira" },
     prenda: { titulo: "Prenda do dia 13", codigo: "1013", emoji: "👜", descricao: "(a preencher)" },
@@ -311,7 +311,7 @@ const DIAS = {
   },
   19: {
     dica: "Uma caneca esquecida lá em cima, entre as teias ☕.", // Videoclube
-    dificuldade: "feriado",
+    dificuldade: "corteDeLuz",
     onde: { casa: "sotao", divisao: "sotao", vista: "2", sitio: "canecaPreta" },
     prenda: { titulo: "Prenda do dia 19", codigo: "1019", emoji: "🏺", descricao: "(a preencher)" },
   },
