@@ -49,6 +49,17 @@ function chaveImagem(casaId, divisao, vista = "") {
   return vista ? `${casaId}:${divisao}:${vista}` : `${casaId}:${divisao}`;
 }
 
+// As fotos são grandes (~2 MB): sem pré-carregamento a chave (pequena) aparecia antes da foto e denunciava o sítio
+const fotosCarregadas = new Map();
+function carregarFoto(src) {
+  if (!fotosCarregadas.has(src)) {
+    const img = new Image();
+    img.src = src;
+    fotosCarregadas.set(src, img.decode().catch(() => {}));
+  }
+  return fotosCarregadas.get(src);
+}
+
 function imagemDaDivisao(casaId, divisao, vista = "") {
   return (typeof IMAGENS_DIVISOES !== "undefined" && IMAGENS_DIVISOES[chaveImagem(casaId, divisao, vista)]) || null;
 }
@@ -790,7 +801,12 @@ function startRoom(casa) {
       .map(([id, s]) => `<g class="spot foto" data-spot="${id}"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="10" fill="rgba(0,0,0,0)"/></g>`)
       .join("");
     svg.innerHTML = `<image href="${foto.src}" x="0" y="0" width="${foto.largura}" height="${foto.altura}"/>${zonas}`;
+    // Esconde a divisão (e a chave) até a foto estar pronta a mostrar
+    svg.style.visibility = "hidden";
+    const esta = room;
+    carregarFoto(foto.src).then(() => { if (room === esta) svg.style.visibility = ""; });
   } else {
+    svg.style.visibility = "";
     svg.setAttribute("viewBox", "0 0 800 500");
     svg.innerHTML = DIVISOES[divisao].svg(casa.cor);
   }
@@ -1207,3 +1223,4 @@ render();
 updateCountdown();
 setInterval(updateCountdown, 1000);
 frame();
+if (typeof IMAGENS_DIVISOES !== "undefined") Object.values(IMAGENS_DIVISOES).forEach((f) => carregarFoto(f.src));
