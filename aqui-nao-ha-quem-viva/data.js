@@ -294,7 +294,7 @@ const DIAS = {
   },
   16: {
     dica: "Há uma festa no prédio", // 3E
-    onde: { casa: "3E", divisao: "sala", vista: "1", sitio: "grupoFundo" },
+    onde: { casa: "3E", divisao: "sala", sitio: "grupoFundo" },
     prenda: { titulo: "Prenda do dia 16", codigo: "1016", emoji: "☎️", descricao: "(a preencher)" },
   },
   17: {
