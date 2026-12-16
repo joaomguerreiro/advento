@@ -294,6 +294,7 @@ const DIAS = {
   },
   16: {
     dica: "Há uma festa no prédio", // 3E
+    dificuldade: "corteDeLuz",
     onde: { casa: "3E", divisao: "cozinha", sitio: "fruteira" },
     prenda: { titulo: "Prenda do dia 16", codigo: "1016", emoji: "☎️", descricao: "(a preencher)" },
   },
