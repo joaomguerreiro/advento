@@ -293,8 +293,8 @@ const DIAS = {
     prenda: { titulo: "Prenda do dia 15", codigo: "1015", emoji: "🧸", descricao: "(a preencher)" },
   },
   16: {
-    dica: ".", // 3E
-    onde: { casa: "portaria", divisao: "portaria", vista: "2", sitio: "telefone" },
+    dica: "Há uma festa no prédio", // 3E
+    onde: { casa: "3E", divisao: "cozinha", vista: "2", sitio: "telefone" },
     prenda: { titulo: "Prenda do dia 16", codigo: "1016", emoji: "☎️", descricao: "(a preencher)" },
   },
   17: {
