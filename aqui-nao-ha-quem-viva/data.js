@@ -299,19 +299,18 @@ const DIAS = {
     prenda: { titulo: "Prenda do dia 16", codigo: "1016", emoji: "☎️", descricao: "(a preencher)" },
   },
   17: {
-    dica: "Os cartazes do videoclube escondem mais do que filmes 🎞️.", // 1D
+    dica: "Há quem diga que já passaram por aqui há mortos", // Videoclube
     dificuldade: "frioPolar",
     onde: { casa: "videoclube", divisao: "videoclube", vista: "2", sitio: "cartaz" },
     prenda: { titulo: "Prenda do dia 17", codigo: "1017", emoji: "🎞️", descricao: "(a preencher)" },
   },
   18: {
-    dica: "Está a ferver! Quem se esqueceu da chaleira? 🫖", // 3E
-    dificuldade: "umaTentativa",
+    dica: "O dia de hoje também esconde quem tem a chave.", // 3E
     onde: { casa: "3E", divisao: "cozinha", vista: "2", sitio: "chaleira" },
     prenda: { titulo: "Prenda do dia 18", codigo: "1018", emoji: "🫖", descricao: "(a preencher)" },
   },
   19: {
-    dica: "Uma caneca esquecida lá em cima, entre as teias ☕.", // Videoclube
+    dica: "Uma caneca esquecida lá em cima, entre as teias ☕.", // Sotao
     dificuldade: "corteDeLuz",
     onde: { casa: "sotao", divisao: "sotao", vista: "2", sitio: "canecaPreta" },
     prenda: { titulo: "Prenda do dia 19", codigo: "1019", emoji: "🏺", descricao: "(a preencher)" },
@@ -329,7 +328,7 @@ const DIAS = {
     prenda: { titulo: "Prenda do dia 21", codigo: "1021", emoji: "🥂", descricao: "(a preencher)" },
   },
   22: {
-    dica: "Quem encomendou pizza e a deixou à porta? 🍕", // 2E
+    dica: "Quem encomendou pizza? 🍕", // 2E
     dificuldade: "vizinhoBebado",
     onde: { casa: "entrada", divisao: "entrada", sitio: "pizza" },
     prenda: { titulo: "Prenda do dia 22", codigo: "1022", emoji: "🍕", descricao: "(a preencher)" },
@@ -341,9 +340,8 @@ const DIAS = {
     prenda: { titulo: "Prenda do dia 23", codigo: "1023", emoji: "🥂", descricao: "(a preencher)" },
   },
   24: {
-    dica: "Véspera de Natal: as uvas já estão na mesa 🍇.", // 3E
-    dificuldade: "corteDeLuz",
-    grinch: "Última noite! Cortei a luz de todo o prédio para te estragar o Natal. Mas tu já chegaste tão longe… vê se consegues encontrar a última chave às escuras!",
+    dica: "FELIZ NATAL!! Despede-te do meu jogo, eu espero que tenhas gostado.", // 3E
+    dificuldade: "feriado",
     onde: { casa: "2E", divisao: "sala", sitio: "uvas" },
     prenda: { titulo: "Prenda do dia 24", codigo: "1024", emoji: "🎅", descricao: "(a preencher)", explicacao: "A prenda final! (a preencher)" },
   },
